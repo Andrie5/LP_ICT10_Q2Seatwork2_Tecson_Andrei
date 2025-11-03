@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+        <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+    />
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+        body{
+            background-color: #4e5a83;
+            font-family: 'Gill Sans', 'Gill Sans MT';
+        }
+        h1{
+            color: #491600;
+        }
+        h3{
+            color: #491600
+        }
+        .custom-text{
+            white-space: nowrap;
+            font-size: 1.6rem;
+        }
+        .display{
+            display: flex;
+            margin-left: 15px;
+        }
+        .label-style{
+            color: white;
+            width: 170px;
+            background-color: #220a5a;
+            text-align: center;
+        }
+        p {
+            margin: 2px;
+        }
+        .container{
+            border: solid #000149 1px;
+            padding: 20px;
+            width: 550px;
+            background-color: #2e3c84;
+            border-radius: 20px;
+        }
+        button{
+            width: 500px;
+            padding: 10px;
+            background-color: #020070;
+            color: white;
+            border-radius: 13px;
+        }
+        #first, #last {
+        width: 500px;
+        }
+
+        /* result card styling */
+        .result-card{max-width:640px;margin:14px auto}
+        .result-header{background:#f7dedf;padding:10px;border-left:6px solid #7a0f0f;border-radius:6px;font-weight:700}
+        .result-box{background:#fff;padding:14px;border:1px solid rgba(0,0,0,0.06);margin-top:8px;border-radius:4px;min-height:110px}
+        .result-box pre{margin:0;white-space:pre-wrap;color:#333}
+        .gwa-box{background:#fff3c7;padding:12px;margin-top:12px;border-radius:6px;text-align:center;font-weight:800;color:#7a0f0f}
+    </style>
+</head>
+<body>
+
+    <br>
+    <center> <h1> <strong> Student Grade Calculator </strong> </h1> </center>
+    <br>
+
+    <div class="container">
+            <div class="cont-2 col-md-6">
+                    <div class="mb-3">
+                        <label for="first" class="label-style form-label">First Name:</label>
+                        <input type="text" class="form-control" id="first" placeholder="Justin">
+                    </div>
+                    <div class="mb-3">
+                        <label for="last" class="label-style form-label">Last Name:</label>
+                        <input type="text" class="form-control" id="last" placeholder="Case">
+                    </div>
+                </div>
+            <div class="cont-2 col-md-6">
+                <center><h3 class="custom-text mb-3"><strong> Enter Grade Scores: </strong></h3>
+                <div class="display">
+                <div>
+                    <div class="display mb-3">
+                        <label for="customer" class="label-style form-label">English:</label>
+                        <input type="number" class="form-control" id="english" placeholder="100">
+                    </div>
+                    <div class="display mb-3">
+                        <label for="address" class="label-style form-label">Math:</label>
+                        <input type="number" class="form-control" id="math" placeholder="99">
+                    </div>
+                    <div class="display mb-3">
+                        <label for="customer" class="label-style form-label">Science:</label>
+                        <input type="number" class="form-control" id="science" placeholder="98">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="display mb-3">
+                        <label for="address" class="label-style form-label">SS:</label>
+                        <input type="number" class="form-control" id="ss" placeholder="97">
+                    </div>
+                    <div class="display mb-3">
+                        <label for="customer" class="label-style form-label">Filipino:</label>
+                        <input type="number" class="form-control" id="filipino" placeholder="96">
+                    </div>
+                    <div class="display mb-3">
+                        <label for="address" class="label-style form-label">ICT:</label>
+                        <input type="number" class="form-control" id="ict" placeholder="95">
+                    </div>
+                </div>
+            </div>
+    </div> 
+
+    <br>
+
+    <button py-click="compute_average">Calculate GWA</button>
+    
+    <br><br>
+    
+<div class="result-card" id="resultCard" style="display:none">
+    <div class="result-header">Name: <strong id="nameDisplay">-</strong></div>
+    <div class="result-box"><pre id="gradesList">English: \nMath: \nScience: \nSS: \nFilipino: \nICT: </pre></div>
+    <div class="gwa-box">Your general weighted average is <strong id="gwaValue">-</strong></div>
+</div>
+</div>
+
+    <py-script src="main.py"></py-script>
+</body>
+</html>
